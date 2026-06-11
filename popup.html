@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>8D Audio Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <h1>🎧 8D Audio Pro</h1>
+    <div class="main-controls">
+      <button id="toggle-btn" class="main-toggle">Включить 8D</button>
+      <button id="background-btn" class="background-toggle" title="Фоновое воспроизведение">🎵</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="spatial">3D Звук</button>
+    <button class="tab-btn" data-tab="effects">Эффекты</button>
+    <button class="tab-btn" data-tab="equalizer">Эквалайзер</button>
+    <button class="tab-btn" data-tab="presets">Пресеты</button>
+  </div>
+
+  <div id="spatial" class="tab-content active">
+    <div class="section">
+      <h3>🌀 Пространственные параметры</h3>
+      
+      <div class="control-group">
+        <label>Скорость вращения</label>
+        <input type="range" id="speed" min="0.005" max="0.3" step="0.005" value="0.05">
+        <span id="speed-value" class="value">0.05</span>
+      </div>
+      
+      <div class="control-group">
+        <label>Глубина (Радиус)</label>
+        <input type="range" id="depth" min="0.1" max="3" step="0.1" value="1">
+        <span id="depth-value" class="value">1.0</span>
+      </div>
+      
+      <div class="control-group">
+        <label>Высота (Y-ось)</label>
+        <input type="range" id="elevation" min="-2" max="2" step="0.1" value="0">
+        <span id="elevation-value" class="value">0.0</span>
+      </div>
+      
+      <div class="control-group">
+        <label>Дистанция</label>
+        <input type="range" id="distance" min="0.5" max="5" step="0.1" value="1">
+        <span id="distance-value" class="value">1.0</span>
+      </div>
+      
+      <div class="control-group hrtf-toggle">
+        <label class="hrtf-label">
+          🎧 SOFA HRTF (Улучшенный 3D)
+          <span class="hrtf-info" title="Использует профессиональные HRTF данные для более точного пространственного звука">?</span>
+        </label>
+        <button id="sofa-hrtf-toggle" class="hrtf-btn" data-enabled="false">
+          <span class="hrtf-status">Браузерный HRTF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="effects" class="tab-content">
+    <div class="section">
+      <h3>🎛️ Аудио эффекты</h3>
+      
+      <div class="control-group">
+        <label>🏛️ Реверберация</label>
+        <input type="range" id="reverb" min="0" max="1" step="0.01" value="0.5">
+        <span id="reverb-value" class="value">0.50</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🌊 Хорус уровень</label>
+        <input type="range" id="chorus" min="0" max="1" step="0.01" value="0">
+        <span id="chorus-value" class="value">0.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🌊 Хорус скорость (Гц)</label>
+        <input type="range" id="chorusRate" min="0.1" max="5" step="0.1" value="0.5">
+        <span id="chorusRate-value" class="value">0.5</span>
+      </div>
+      
+      <div class="control-group">
+        <label>⏱️ Delay уровень</label>
+        <input type="range" id="delay" min="0" max="1" step="0.01" value="0">
+        <span id="delay-value" class="value">0.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>⏱️ Delay время (с)</label>
+        <input type="range" id="delayTime" min="0" max="1" step="0.01" value="0.3">
+        <span id="delayTime-value" class="value">0.30</span>
+      </div>
+      
+      <div class="control-group">
+        <label>⏱️ Delay feedback</label>
+        <input type="range" id="delayFeedback" min="0" max="0.95" step="0.01" value="0.3">
+        <span id="delayFeedback-value" class="value">0.30</span>
+      </div>
+      
+      <div class="control-group">
+        <label>↔️ Ширина стерео</label>
+        <input type="range" id="stereoWidth" min="0" max="2" step="0.01" value="1">
+        <span id="stereoWidth-value" class="value">1.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🎚️ Мастер громкость</label>
+        <input type="range" id="master" min="0" max="2" step="0.01" value="1">
+        <span id="master-value" class="value">1.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🛡️ Компрессор</label>
+        <input type="range" id="compressor" min="0" max="1" step="0.01" value="0.2">
+        <span id="compressor-value" class="value">0.20</span>
+      </div>
+      
+      <!-- Новые профессиональные эффекты -->
+      <div class="control-group">
+        <label>🎸 Дисторшн</label>
+        <input type="range" id="distortion" min="0" max="1" step="0.01" value="0">
+        <span id="distortion-value" class="value">0.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🌌 Фланжер глубина</label>
+        <input type="range" id="flangerDepth" min="0" max="1" step="0.01" value="0">
+        <span id="flangerDepth-value" class="value">0.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🌌 Фланжер скорость</label>
+        <input type="range" id="flangerRate" min="0.1" max="10" step="0.1" value="0.5">
+        <span id="flangerRate-value" class="value">0.5</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🎤 Автотюн</label>
+        <input type="range" id="autotune" min="0" max="1" step="0.01" value="0">
+        <span id="autotune-value" class="value">0.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🔊 Усилитель</label>
+        <input type="range" id="amplifier" min="0.1" max="3" step="0.01" value="1">
+        <span id="amplifier-value" class="value">1.00</span>
+      </div>
+      
+      <div class="control-group">
+        <label>🎛️ Битк рашер</label>
+        <input type="range" id="bitcrusher" min="1" max="16" step="1" value="16">
+        <span id="bitcrusher-value" class="value">16</span>
+      </div>
+      
+      <div class="control-group">
+        <label>📻 Винил эффект</label>
+        <input type="range" id="vinyl" min="0" max="1" step="0.01" value="0">
+        <span id="vinyl-value" class="value">0.00</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="equalizer" class="tab-content">
+    <div class="section">
+      <h3>🎚️ 10-полосный эквалайзер</h3>
+      <div class="eq-container">
+        <div class="eq-band">
+          <input type="range" id="eq-0" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>60Hz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-1" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>170Hz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-2" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>350Hz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-3" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>1kHz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-4" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>3.5kHz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-5" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>5kHz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-6" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>10kHz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-7" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>12kHz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-8" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>14kHz</label>
+        </div>
+        <div class="eq-band">
+          <input type="range" id="eq-9" class="eq-slider" min="-12" max="12" step="0.5" value="0" orient="vertical">
+          <label>16kHz</label>
+        </div>
+      </div>
+      
+      <div class="eq-presets">
+        <button class="preset-btn" data-preset="flat">Плоский</button>
+        <button class="preset-btn" data-preset="bass">Басы</button>
+        <button class="preset-btn" data-preset="vocal">Вокал</button>
+        <button class="preset-btn" data-preset="treble">ВЧ</button>
+        <button class="preset-btn" data-preset="rock">Рок</button>
+        <button class="preset-btn" data-preset="pop">Поп</button>
+        <button class="preset-btn" data-preset="classical">Классика</button>
+        <button class="preset-btn" data-preset="jazz">Джаз</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="presets" class="tab-content">
+    <div class="section">
+      <h3>⭐ Пресеты</h3>
+      <div class="control-group">
+        <label>Текущий пресет</label>
+        <select id="preset-select" style="flex:2"></select>
+      </div>
+      <div class="eq-presets">
+        <button id="preset-apply" class="preset-btn">Применить</button>
+        <button id="preset-save" class="preset-btn">Сохранить как...</button>
+        <button id="preset-delete" class="preset-btn">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="status">
+      <span id="status-indicator" class="status-off">●</span>
+      <span id="status-text">8D эффект выключен</span>
+    </div>
+    <div class="content-type-info">
+      <span id="content-type" class="content-type">🎬 Обнаружение контента...</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

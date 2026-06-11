@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 8D Audio Pro",
+  "version": "2.5",
+  "description": "Профессиональный 8D пространственный звук с реверберацией, эквалайзером и 3D эффектами для YouTube. Поддержка фонового воспроизведения.",
+  "permissions": ["activeTab", "storage", "tabs", "offscreen", "tabCapture"],
+  "host_permissions": ["*://www.youtube.com/*", "*://music.youtube.com/*", "*://*.googlevideo.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*", "*://music.youtube.com/*"],
+      "js": ["sofa-parser.js", "debug.js", "content.js"],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["RIEC_hrir_subject_001.sofa", "offscreen.html", "offscreen.js"],
+      "matches": ["*://www.youtube.com/*", "*://music.youtube.com/*"]
+    }
+  ]
+}
